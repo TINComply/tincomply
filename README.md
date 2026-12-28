@@ -9,7 +9,7 @@
   <a href="https://central.sonatype.com/artifact/com.tincomply/tincomply"><img src="https://img.shields.io/maven-central/v/com.tincomply/tincomply?label=Maven%20Central&color=008496&logo=apachemaven&logoColor=white" alt="Maven Central version"></a>
   <a href="https://pkg.go.dev/github.com/TINComply/tincomply-go"><img src="https://img.shields.io/github/v/tag/TINComply/tincomply-go?label=Go&color=008496&logo=go&logoColor=white" alt="Go module version"></a>
   <a href="https://packagist.org/packages/tincomply/tincomply"><img src="https://img.shields.io/packagist/v/tincomply/tincomply?label=Packagist&color=008496&logo=packagist&logoColor=white" alt="Packagist version"></a>
-  <a href="https://github.com/TINComply/tincomply/actions/workflows/tests.yml"><img src="https://github.com/TINComply/tincomply/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/TINComply/tincomply-api-examples/actions/workflows/tests.yml"><img src="https://github.com/TINComply/tincomply-api-examples/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-29D96B" alt="MIT license"></a>
 </p>
 
@@ -134,7 +134,7 @@ The libraries themselves are in their own repositories, listed under [Libraries]
 - API reference: https://www.tincomply.com/help-center/api
 - Service status: https://www.tincomply.com/status
 - Questions about the API or these libraries: dev@tincomply.com
-- Bugs in a library: open an issue in that library's repository. Anything else: [open an issue here](https://github.com/TINComply/tincomply/issues)
+- Bugs in a library: open an issue in that library's repository. Anything else: [open an issue here](https://github.com/TINComply/tincomply-api-examples/issues)
 
 ## License
 
