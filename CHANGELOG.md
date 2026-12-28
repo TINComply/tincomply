@@ -1,12 +1,18 @@
 # Changelog
 
-All notable changes to the TIN Comply client libraries are recorded here.
-The packages share one version number.
+Changes to the examples, recipes and OpenAPI description in this repository.
+Each library keeps its own changelog in its own repository.
 
-## After 0.1.1
+## December 2026
 
-- Each library moved to its own repository: tincomply-python, tincomply-node, tincomply-dotnet, tincomply-java, tincomply-go and tincomply-php. Each keeps its own changelog from here on.
+- This repository was renamed from `tincomply` to `tincomply-api-examples`. It holds the examples, the recipes and the OpenAPI description.
+- Each library moved to its own repository: tincomply-python, tincomply-node, tincomply-dotnet, tincomply-java, tincomply-go and tincomply-php.
+- Go, Java and PHP gained a library version of the basic example, next to the one that calls the API directly.
 - The Go module path is now `github.com/TINComply/tincomply-go`. The old path `github.com/TINComply/tincomply/go` stays at v0.1.1.
+
+## Earlier history
+
+The entries below are from when the libraries lived in this repository.
 
 ## 0.1.1
 

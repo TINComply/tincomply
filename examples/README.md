@@ -34,7 +34,15 @@ Run these from the `examples` folder.
 | Rust | [`rust/src/main.rs`](rust/src/main.rs) | `cargo run --manifest-path rust/Cargo.toml` | `reqwest` and `serde_json` |
 | PowerShell | [`powershell/example.ps1`](powershell/example.ps1) | `pwsh powershell/example.ps1` | PowerShell 5.1 or later |
 
-The Python, JavaScript and C# examples use the TIN Comply library. The others call the API directly over HTTPS, so you can see exactly what is sent. Java, Go and PHP also have libraries if you prefer one: see [tincomply-java](https://github.com/TINComply/tincomply-java), [tincomply-go](https://github.com/TINComply/tincomply-go) and [tincomply-php](https://github.com/TINComply/tincomply-php).
+The Python, JavaScript and C# examples use the TIN Comply library. The others call the API directly over HTTPS, so you can see exactly what is sent.
+
+Go, Java and PHP also have a library version of the same example:
+
+| Language | Folder | Run | Library |
+|---|---|---|---|
+| Go | [`go/library/`](go/library/) | `cd go/library && go run .` | [tincomply-go](https://github.com/TINComply/tincomply-go) |
+| Java | [`java/library/`](java/library/) | `cd java/library && mvn -q compile exec:java` | [tincomply-java](https://github.com/TINComply/tincomply-java) |
+| PHP | [`php/library/`](php/library/) | `cd php/library && composer install && php example.php` | [tincomply-php](https://github.com/TINComply/tincomply-php) |
 
 ### What you will see
 

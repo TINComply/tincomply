@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   examples:
-    # Compiles or syntax-checks the examples. It does not call the API.
+    # Compiles or syntax-checks the examples, and installs the published Go, Java and PHP libraries. It does not call the API.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,5 +28,10 @@ jobs:
         run: |
           python -m py_compile examples/recipes/python/*.py examples/python/example.py
           for f in examples/recipes/javascript/*.mjs examples/javascript/example.mjs; do node --check "$f"; done
+      - name: Library examples (Go, Java, PHP)
+        run: |
+          (cd examples/go/library && go vet . && go build -o /dev/null .)
+          (cd examples/java/library && mvn -B -ntp -q compile)
+          (cd examples/php/library && composer install --no-interaction --no-progress && php -l example.php && php -r 'require "vendor/autoload.php"; new TinComply\Client("x"); echo "library loads\n";')
       - name: Shell
         run: sh -n examples/curl/examples.sh

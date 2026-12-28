@@ -1,0 +1,10 @@
+{
+    "name": "example/tincomply-example",
+    "description": "TIN Comply API example using the tincomply/tincomply library.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "tincomply/tincomply": "^0.1.2"
+    }
+}
