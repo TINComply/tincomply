@@ -37,7 +37,7 @@ Official client libraries, a command-line tool and examples for the [TIN Comply 
 
 ## Contents
 
-[Install](#install) · [Examples in ten languages](#examples-in-ten-languages) · [Get an API key](#get-an-api-key) · [Quick start](#quick-start) · [How it works](#how-it-works) · [What you can call](#what-you-can-call) · [Results that are not ready](#when-a-result-is-not-ready) · [Errors](#errors) · [OpenAPI and Postman](#openapi-and-postman)
+[Install](#install) · [What teams use it for](#what-teams-use-it-for) · [Examples in ten languages](#examples-in-ten-languages) · [Get an API key](#get-an-api-key) · [Quick start](#quick-start) · [How it works](#how-it-works) · [What you can call](#what-you-can-call) · [Results that are not ready](#when-a-result-is-not-ready) · [Errors](#errors) · [AI assistants](#ai-assistants) · [OpenAPI and Postman](#openapi-and-postman)
 
 ## Install
 
@@ -46,14 +46,29 @@ Official client libraries, a command-line tool and examples for the [TIN Comply 
 | Python 3.10+ | [`tincomply`](python/) on [PyPI](https://pypi.org/project/tincomply/) | `pip install tincomply` |
 | JavaScript and TypeScript (Node 18+) | [`tincomply`](js/) on [npm](https://www.npmjs.com/package/tincomply) | `npm install tincomply` |
 | .NET (8+ and .NET Standard 2.0) | [`TinComply`](csharp/) on [NuGet](https://www.nuget.org/packages/TinComply) | `dotnet add package TinComply` |
+| Go 1.21+ | [`tincomply`](go/) module | `go get github.com/TINComply/tincomply/go` |
+| PHP 8.1+ | [`tincomply/tincomply`](php/) on [Packagist](https://packagist.org/packages/tincomply/tincomply) | `composer require tincomply/tincomply` |
 
 None of the libraries has third-party dependencies, and the Python and JavaScript packages include the `tincomply` command-line tool.
+
+## What teams use it for
+
+| Task | Checks used | Who runs it |
+|---|---|---|
+| **Vendor and supplier onboarding** | TIN verification against the IRS, OFAC and sanctions screening, USPS address validation, in one call | [Accounts payable](https://www.tincomply.com/industries/accounts-payable-vendor-management) and [procurement](https://www.tincomply.com/industries/procurement-vendor-management) |
+| **W-9 validation and 1099 filing** | IRS TIN and name matching before you file, to prevent B-notices (CP2100), penalties and backup withholding | [Tax compliance](https://www.tincomply.com/industries/tax-compliance) and [payroll](https://www.tincomply.com/industries/payroll-hr) |
+| **KYB at account opening** | EIN verification, company details, sanctions and watchlist screening, GIIN and LEI validation | [Banks and lenders](https://www.tincomply.com/industries/banking-financial-services), [fintech and crypto](https://www.tincomply.com/industries/crypto-fintech) |
+| **Contractor and seller signup** | TIN matching at signup for 1099-NEC and 1099-K payees | [Gig platforms and marketplaces](https://www.tincomply.com/industries/gig-economy-1099-workforce) |
+| **Provider verification** | NPI registry lookup, Medicare enrollment and opt-out status | [Healthcare](https://www.tincomply.com/industries/healthcare-medical-services) |
+| **Carrier vetting** | FMCSA operating authority, insurance and safety by USDOT number | [Logistics and freight](https://www.tincomply.com/industries/logistics-supply-chain) |
+
+Every check is recorded in your account's request history, which gives you the audit trail for each decision. See [all industries](https://www.tincomply.com/industries).
 
 ## Examples in ten languages
 
 <p align="center"><a href="examples/"><img src="assets/examples.svg" alt="TIN Comply API examples in cURL, Python, JavaScript, C#, Go, Java, PHP, Ruby, Rust and PowerShell" width="100%"></a></p>
 
-Not using Python, JavaScript or .NET? You do not need a library. Every example below is one short file that calls the API directly, so you can copy it into your project.
+Not using one of the libraries? You do not need a library. Every example below is one short file that calls the API directly, so you can copy it into your project.
 
 <table align="center">
   <tr>
@@ -221,6 +236,16 @@ except ValidationError as error:
 
 Call the API from your back end. A key placed in a web page or mobile app is visible to anyone who uses it. See [SECURITY.md](SECURITY.md).
 
+## AI assistants
+
+TIN Comply also runs an MCP server, so Claude, ChatGPT, Cursor and other AI assistants can run the same checks when you ask in plain language, for example "run a TIN match on this W-9 and screen the vendor against sanctions".
+
+- **Connect:** add a custom connector in your assistant and paste `https://www.tincomply.com/mcp`. There is nothing to install and no API key to paste.
+- **Authorization:** OAuth 2.1 with PKCE. You sign in on a TIN Comply page, approve what the assistant may do, and can revoke the connection at any time.
+- **Records:** calls use your account's checks and appear in the same request history as API calls.
+
+Details: [Connect AI assistants to TIN Comply](https://www.tincomply.com/product/ai-connections).
+
 ## OpenAPI and Postman
 
 - [`openapi/openapi.json`](openapi/) is the OpenAPI 3 description of the API. Use it to generate a client in a language not covered here, or load it into an AI coding tool. The live copy is at https://www.tincomply.com/help-center/api/openapi.json.
@@ -233,6 +258,8 @@ Call the API from your back end. A key placed in a web page or mobile app is vis
 | [`python/`](python/) | The Python package and its tests |
 | [`js/`](js/) | The JavaScript and TypeScript package and its tests |
 | [`csharp/`](csharp/) | The .NET package and its tests |
+| [`go/`](go/) | The Go module and its tests |
+| [`php/`](php/) | The PHP package and its tests |
 | [`examples/`](examples/) | Examples in ten languages, and recipes for complete tasks |
 | [`openapi/`](openapi/) | The OpenAPI description of the API |
 

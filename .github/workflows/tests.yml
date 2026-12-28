@@ -52,6 +52,40 @@ jobs:
         working-directory: csharp
         run: dotnet test tests/TinComply.Tests
 
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.21"
+      - name: Unit tests
+        working-directory: go
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+          go test ./...
+
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ["8.1", "8.4"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: curl
+          tools: composer
+      - name: Unit tests
+        run: |
+          composer validate --strict
+          composer dump-autoload
+          php -r 'require "vendor/autoload.php"; new TinComply\ValidationException("x", 400); echo "autoload ok\n";'
+          php php/tests/run.php
+
   examples:
     # Compiles or syntax-checks the examples. It does not call the API.
     runs-on: ubuntu-latest
