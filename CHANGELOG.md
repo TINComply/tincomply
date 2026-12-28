@@ -11,4 +11,4 @@ First release.
 - All eleven validation services, multi-service `validate`, `request-details`, `reveal-ein`, `history` and service status.
 - Helpers for results that are not ready yet: pending services, completion check and wait.
 - `tincomply` command-line tool in the Python and JavaScript packages.
-- Examples in cURL, Python, JavaScript, C#, Go, Java, PHP, Ruby and PowerShell.
+- Examples in cURL, Python, JavaScript, C#, Go, Java, PHP, Ruby, Rust and PowerShell.

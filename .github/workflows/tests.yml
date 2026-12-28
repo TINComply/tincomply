@@ -51,3 +51,21 @@ jobs:
       - name: Unit tests
         working-directory: csharp
         run: dotnet test tests/TinComply.Tests
+
+  examples:
+    # Compiles or syntax-checks the examples. It does not call the API.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Go
+        run: go vet examples/go/main.go
+      - name: Java
+        run: javac -d /tmp/java-out examples/java/Example.java
+      - name: PHP
+        run: php -l examples/php/example.php
+      - name: Ruby
+        run: ruby -c examples/ruby/example.rb
+      - name: Rust
+        run: cargo check --manifest-path examples/rust/Cargo.toml
+      - name: Shell
+        run: sh -n examples/curl/examples.sh

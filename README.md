@@ -27,7 +27,7 @@ Official client libraries, a command-line tool and examples for the [TIN Comply 
 | JavaScript and TypeScript (Node 18+) | [`tincomply`](js/) | `npm install tincomply` |
 | .NET (8+ and .NET Standard 2.0) | [`TinComply`](csharp/) | `dotnet add package TinComply` |
 
-None of the libraries has third-party dependencies. Examples for cURL, Go, Java, PHP, Ruby and PowerShell are in [`examples/`](examples/).
+None of the libraries has third-party dependencies. Examples for cURL, Go, Java, PHP, Ruby, Rust and PowerShell are in [`examples/`](examples/).
 
 ## Get an API key
 
@@ -176,7 +176,7 @@ Call the API from your back end. A key placed in a web page or mobile app is vis
 | [`python/`](python/) | The Python package and its tests |
 | [`js/`](js/) | The JavaScript and TypeScript package and its tests |
 | [`csharp/`](csharp/) | The .NET package and its tests |
-| [`examples/`](examples/) | Short, runnable examples in nine languages |
+| [`examples/`](examples/) | Short, runnable examples in ten languages |
 | [`openapi/`](openapi/) | The OpenAPI description of the API, for Postman, code generators and AI tools |
 
 ## Help
