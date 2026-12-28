@@ -1,0 +1,191 @@
+<p align="center">
+  <a href="https://www.tincomply.com/help-center/api"><img src="assets/header.svg" alt="TIN Comply API client libraries for Python, JavaScript and .NET" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/tincomply/"><img src="https://img.shields.io/pypi/v/tincomply?label=PyPI&color=008496" alt="PyPI version"></a>
+  <a href="https://www.npmjs.com/package/tincomply"><img src="https://img.shields.io/npm/v/tincomply?label=npm&color=008496" alt="npm version"></a>
+  <a href="https://www.nuget.org/packages/TinComply"><img src="https://img.shields.io/nuget/v/TinComply?label=NuGet&color=008496" alt="NuGet version"></a>
+  <a href="https://github.com/TINComply/tincomply/actions/workflows/tests.yml"><img src="https://github.com/TINComply/tincomply/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-29D96B" alt="MIT license"></a>
+</p>
+
+# TIN Comply API client libraries
+
+Official client libraries, a command-line tool and examples for the [TIN Comply API](https://www.tincomply.com/help-center/api): IRS TIN and name matching, EIN lookup, sanctions and watchlist screening, address validation, and provider and carrier checks.
+
+<p align="center">
+  <a href="https://www.tincomply.com/help-center/api"><b>API reference</b></a> ·
+  <a href="https://www.tincomply.com/signup"><b>Get an API key</b></a> ·
+  <a href="examples/"><b>Examples</b></a> ·
+  <a href="https://www.tincomply.com/status"><b>Service status</b></a>
+</p>
+
+| Language | Package | Install |
+|---|---|---|
+| Python 3.9+ | [`tincomply`](python/) | `pip install tincomply` |
+| JavaScript and TypeScript (Node 18+) | [`tincomply`](js/) | `npm install tincomply` |
+| .NET (8+ and .NET Standard 2.0) | [`TinComply`](csharp/) | `dotnet add package TinComply` |
+
+None of the libraries has third-party dependencies. Examples for cURL, Go, Java, PHP, Ruby and PowerShell are in [`examples/`](examples/).
+
+## Get an API key
+
+1. [Create a TIN Comply account](https://www.tincomply.com/signup). A trial account includes free checks.
+2. In the portal, open **Admin > API Key Management** and add a key with the **Validate** and **History** permissions.
+3. Put it in the `TINCOMPLY_API_KEY` environment variable. Every library and the command-line tool read it from there.
+
+## Quick start
+
+**Python**
+
+```python
+from tincomply import TinComply, irs_match
+
+client = TinComply()  # reads TINCOMPLY_API_KEY
+response = client.tin_match("13-0871985", "International Business Machines Corp")
+
+print(response["irsTinNameMatchingResult"]["message"])
+print("Match:", irs_match(response))
+```
+
+**JavaScript**
+
+```js
+import { TinComply, irsMatch } from "tincomply";
+
+const client = new TinComply(); // reads TINCOMPLY_API_KEY
+const response = await client.tinMatch("13-0871985", "International Business Machines Corp");
+
+console.log(response.irsTinNameMatchingResult.message);
+console.log("Match:", irsMatch(response));
+```
+
+**C#**
+
+```csharp
+using TinComply;
+
+using var client = new TinComplyClient(); // reads TINCOMPLY_API_KEY
+var response = await client.TinMatchAsync("13-0871985", "International Business Machines Corp");
+
+Console.WriteLine(response.GetProperty("irsTinNameMatchingResult").GetProperty("message"));
+Console.WriteLine($"Match: {TinComplyClient.IrsMatch(response)}");
+```
+
+**Command line** (installed with the Python and JavaScript packages)
+
+```sh
+tincomply tin-match --tin 13-0871985 --name "International Business Machines Corp"
+tincomply sanctions --name "Acme Supply LLC"
+tincomply status
+```
+
+<p align="center"><img src="assets/terminal.svg" alt="The tincomply command running an IRS TIN match and printing the JSON result" width="100%"></p>
+
+Without installing anything: `npx tincomply status` or `pipx run tincomply status`.
+
+## How it works
+
+<p align="center"><img src="assets/how-it-works.svg" alt="Your application calls a TIN Comply library, which calls the TIN Comply API, which checks IRS, sanctions, address and registry sources and returns one JSON response" width="100%"></p>
+
+One call from your server goes to the TIN Comply API, which checks the sources you asked for and returns a single JSON response.
+
+## What you can call
+
+| Check | Python | JavaScript | C# | Command |
+|---|---|---|---|---|
+| IRS TIN and name matching | `tin_match` | `tinMatch` | `TinMatchAsync` | `tin-match` |
+| Company name lookup by EIN | `company_name_by_ein` | `companyNameByEin` | `CompanyNameByEinAsync` | `company-name` |
+| EIN lookup by company name | `ein_by_company_name` | `einByCompanyName` | `EinByCompanyNameAsync` | `ein-lookup` |
+| Reveal an EIN from a lookup | `reveal_ein` | `revealEin` | `RevealEinAsync` | `reveal-ein` |
+| USPS address validation | `validate_address` | `validateAddress` | `ValidateAddressAsync` | `address` |
+| Company details by name and address | `company_details` | `companyDetails` | `CompanyDetailsAsync` | `company-details` |
+| Sanctions and watchlist screening | `screen_sanctions` | `screenSanctions` | `ScreenSanctionsAsync` | `sanctions` |
+| FATCA GIIN validation | `validate_giin` | `validateGiin` | `ValidateGiinAsync` | `giin` |
+| Legal Entity Identifier validation | `validate_lei` | `validateLei` | `ValidateLeiAsync` | `lei` |
+| NPI registry lookup | `npi_lookup` | `npiLookup` | `NpiLookupAsync` | `npi` |
+| Medicare enrollment and opt-out | `medicare_enrollment` | `medicareEnrollment` | `MedicareEnrollmentAsync` | `medicare` |
+| FMCSA motor carrier verification | `carrier` | `carrier` | `CarrierAsync` | `carrier` |
+| Several services in one check | `validate` | `validate` | `ValidateAsync` | `validate` |
+| A check you already ran | `request_details` | `requestDetails` | `RequestDetailsAsync` | `details` |
+| Past checks | `history` | `history` | `HistoryAsync` | `history` |
+| Service status (no key needed) | `status`, `service_status` | `status`, `serviceStatus` | `StatusAsync`, `ServiceStatusAsync` | `status` |
+
+Every call returns the API's JSON response unchanged. The fields of each response are in the [API reference](https://www.tincomply.com/help-center/api) and in [`openapi/openapi.json`](openapi/openapi.json).
+
+Some services must be enabled on your account. Calling one that is not returns a 400 that says so.
+
+## Several services in one check
+
+A call to `validate` uses one check, whether it runs one service or several.
+
+```python
+response = client.validate(
+    ["irs-tin-name-matching", "list-sanctions", "address-validation"],
+    tin="13-0871985",
+    name="International Business Machines Corp",
+    address="1 New Orchard Rd, Armonk NY 10504",
+)
+```
+
+## When a result is not ready
+
+Almost every result comes back in the same response. When an upstream source such as the IRS is unavailable, that service's result has `completed: false` and TIN Comply retries it automatically. Keep the response `id` and ask again later, or let the library wait for you:
+
+```python
+from tincomply import is_complete, pending_services
+
+response = client.tin_match("13-0871985", "International Business Machines Corp")
+if not is_complete(response):
+    print("Waiting on:", pending_services(response))
+    response = client.wait_for_result(response, timeout=300)  # polls request-details
+```
+
+`request_details` and `history` need a key with the History permission, and do not use a check.
+
+## Errors
+
+| Status | Python | JavaScript | C# |
+|---|---|---|---|
+| 400 invalid request | `ValidationError` | `ValidationError` | `ValidationException` |
+| 401 key missing, wrong or lacking permission | `AuthenticationError` | `AuthenticationError` | `AuthenticationException` |
+| 404 id not found | `NotFoundError` | `NotFoundError` | `NotFoundException` |
+| Any other error status | `ApiError` | `ApiError` | `ApiException` |
+| API unreachable or timed out | `ConnectionFailed` | `ConnectionFailed` | `ConnectionFailedException` |
+
+A validation error lists the problems by field:
+
+```python
+from tincomply import ValidationError
+
+try:
+    client.tin_match("123456789", "Acme Supply LLC")
+except ValidationError as error:
+    print(error.errors)   # {"tin": ["TIN is invalid."]}
+```
+
+## Keep your key on the server
+
+Call the API from your back end. A key placed in a web page or mobile app is visible to anyone who uses it. See [SECURITY.md](SECURITY.md).
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| [`python/`](python/) | The Python package and its tests |
+| [`js/`](js/) | The JavaScript and TypeScript package and its tests |
+| [`csharp/`](csharp/) | The .NET package and its tests |
+| [`examples/`](examples/) | Short, runnable examples in nine languages |
+| [`openapi/`](openapi/) | The OpenAPI description of the API, for Postman, code generators and AI tools |
+
+## Help
+
+- API reference: https://www.tincomply.com/help-center/api
+- Service status: https://www.tincomply.com/status
+- Questions: support@tincomply.com
+- Bugs in these libraries: [open an issue](https://github.com/TINComply/tincomply/issues)
+
+## License
+
+[MIT](LICENSE)

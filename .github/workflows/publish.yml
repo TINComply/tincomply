@@ -1,0 +1,85 @@
+name: Publish
+
+# Publishes the three packages with trusted publishing (no stored tokens).
+# Runs when a GitHub release is published, or by hand for one package.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Which package to publish
+        type: choice
+        options: [all, pypi, npm, nuget]
+        default: all
+
+permissions:
+  contents: read
+
+jobs:
+  pypi:
+    if: github.event_name == 'release' || inputs.target == 'all' || inputs.target == 'pypi'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Test and build
+        working-directory: python
+        run: |
+          pip install build
+          pip install .
+          python -m unittest discover -s tests
+          python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist
+
+  npm:
+    if: github.event_name == 'release' || inputs.target == 'all' || inputs.target == 'npm'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Test and publish
+        working-directory: js
+        run: |
+          npm install -g npm@latest
+          node --test
+          npm publish --access public
+
+  nuget:
+    if: github.event_name == 'release' || inputs.target == 'all' || inputs.target == 'nuget'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Test and pack
+        working-directory: csharp
+        run: |
+          dotnet test tests/TinComply.Tests
+          dotnet pack src/TinComply -c Release -o out
+      - name: Sign in to NuGet
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Publish
+        working-directory: csharp
+        run: dotnet nuget push out/*.nupkg --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json

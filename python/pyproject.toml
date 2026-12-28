@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tincomply"
+version = "0.1.0"
+description = "Official Python client for the TIN Comply API: IRS TIN matching, EIN lookup, sanctions screening, address validation and more."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "TIN Comply", email = "dev@tincomply.com" }]
+keywords = ["tin matching", "irs", "ein lookup", "ofac", "sanctions screening", "w-9", "1099", "vendor validation", "compliance"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Office/Business :: Financial",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://www.tincomply.com/"
+Documentation = "https://www.tincomply.com/help-center/api"
+Repository = "https://github.com/TINComply/tincomply"
+Changelog = "https://github.com/TINComply/tincomply/blob/main/CHANGELOG.md"
+
+[project.scripts]
+tincomply = "tincomply.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tincomply"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md"]
