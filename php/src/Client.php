@@ -16,7 +16,7 @@ namespace TinComply;
  */
 final class Client
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.1.1';
     public const DEFAULT_BASE_URL = 'https://www.tincomply.com/api/v1';
 
     /** The service identifiers accepted in requestedServices and by serviceStatus. */

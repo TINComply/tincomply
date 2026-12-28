@@ -3,13 +3,14 @@
 All notable changes to the TIN Comply client libraries are recorded here.
 The packages share one version number.
 
-## Unreleased
+## 0.1.1
 
 - Go module `github.com/TINComply/tincomply/go` and PHP package `tincomply/tincomply`.
 - README: what teams use the API for, and connecting AI assistants through the MCP server.
 - Recipes: vendor onboarding, checking a CSV of vendors, results that are not ready, and a server endpoint.
 - Issue and pull request templates, a code of conduct and an OpenAPI guide.
 - The publish workflow skips versions that are already on a registry.
+- Package descriptions and keywords reworded for registry search.
 
 ## 0.1.0
 

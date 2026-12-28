@@ -10,7 +10,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
     <PackageId>TinComply</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>TIN Comply</Authors>
     <Company>TIN Comply</Company>
     <Product>TIN Comply API client</Product>

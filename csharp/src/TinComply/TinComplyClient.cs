@@ -24,7 +24,7 @@ namespace TinComply
     public sealed class TinComplyClient : IDisposable
     {
         /// <summary>The library version.</summary>
-        public const string Version = "0.1.0";
+        public const string Version = "0.1.1";
 
         /// <summary>The production API root.</summary>
         public const string DefaultBaseUrl = "https://www.tincomply.com/api/v1";
