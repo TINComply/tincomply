@@ -3,9 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/tincomply/"><img src="https://img.shields.io/pypi/v/tincomply?label=PyPI&color=008496&logo=pypi&logoColor=white" alt="PyPI version"></a>
+  <a href="https://pypi.org/project/tincomply/"><img src="https://img.shields.io/pypi/v/tincomply?label=PyPI&color=008496&logo=pypi&logoColor=white&v=2" alt="PyPI version"></a>
   <a href="https://www.npmjs.com/package/tincomply"><img src="https://img.shields.io/npm/v/tincomply?label=npm&color=008496&logo=npm" alt="npm version"></a>
   <a href="https://www.nuget.org/packages/TinComply"><img src="https://img.shields.io/nuget/v/TinComply?label=NuGet&color=008496&logo=nuget" alt="NuGet version"></a>
+  <a href="https://pkg.go.dev/github.com/TINComply/tincomply/go"><img src="https://img.shields.io/badge/Go-v0.1.1-008496?logo=go&logoColor=white" alt="Go module version"></a>
+  <a href="https://packagist.org/packages/tincomply/tincomply"><img src="https://img.shields.io/packagist/v/tincomply/tincomply?label=Packagist&color=008496&logo=packagist&logoColor=white" alt="Packagist version"></a>
   <a href="https://github.com/TINComply/tincomply/actions/workflows/tests.yml"><img src="https://github.com/TINComply/tincomply/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-29D96B" alt="MIT license"></a>
 </p>
