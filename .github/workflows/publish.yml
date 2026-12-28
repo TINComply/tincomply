@@ -2,6 +2,7 @@ name: Publish
 
 # Publishes the three packages with trusted publishing (no stored tokens).
 # Runs when a GitHub release is published, or by hand for one package.
+# A version that is already on a registry is skipped, so a run can be repeated safely.
 
 on:
   release:
@@ -39,6 +40,7 @@ jobs:
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: python/dist
+          skip-existing: true
 
   npm:
     if: github.event_name == 'release' || inputs.target == 'all' || inputs.target == 'npm'
@@ -57,7 +59,12 @@ jobs:
         run: |
           npm install -g npm@latest
           node --test
-          npm publish --access public
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "tincomply@$VERSION" version >/dev/null 2>&1; then
+            echo "tincomply $VERSION is already on npm; nothing to publish."
+          else
+            npm publish --access public
+          fi
 
   nuget:
     if: github.event_name == 'release' || inputs.target == 'all' || inputs.target == 'nuget'
@@ -82,4 +89,4 @@ jobs:
           user: ${{ vars.NUGET_USER }}
       - name: Publish
         working-directory: csharp
-        run: dotnet nuget push out/*.nupkg --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json
+        run: dotnet nuget push out/*.nupkg --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate

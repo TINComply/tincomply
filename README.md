@@ -21,13 +21,41 @@ Official client libraries, a command-line tool and examples for the [TIN Comply 
   <a href="https://www.tincomply.com/status"><b>Service status</b></a>
 </p>
 
+<p align="center"><img src="assets/checks.svg" alt="The checks available through the TIN Comply API: IRS TIN matching, EIN lookup, sanctions screening, address validation, company details, NPI and Medicare, FMCSA carriers, GIIN and LEI" width="100%"></p>
+
+## Contents
+
+[Install](#install) · [Examples in ten languages](#examples-in-ten-languages) · [Get an API key](#get-an-api-key) · [Quick start](#quick-start) · [How it works](#how-it-works) · [What you can call](#what-you-can-call) · [Results that are not ready](#when-a-result-is-not-ready) · [Errors](#errors) · [OpenAPI and Postman](#openapi-and-postman)
+
+## Install
+
 | Language | Package | Install |
 |---|---|---|
-| Python 3.10+ | [`tincomply`](python/) | `pip install tincomply` |
-| JavaScript and TypeScript (Node 18+) | [`tincomply`](js/) | `npm install tincomply` |
-| .NET (8+ and .NET Standard 2.0) | [`TinComply`](csharp/) | `dotnet add package TinComply` |
+| Python 3.10+ | [`tincomply`](python/) on [PyPI](https://pypi.org/project/tincomply/) | `pip install tincomply` |
+| JavaScript and TypeScript (Node 18+) | [`tincomply`](js/) on [npm](https://www.npmjs.com/package/tincomply) | `npm install tincomply` |
+| .NET (8+ and .NET Standard 2.0) | [`TinComply`](csharp/) on [NuGet](https://www.nuget.org/packages/TinComply) | `dotnet add package TinComply` |
 
-None of the libraries has third-party dependencies. Examples for cURL, Go, Java, PHP, Ruby, Rust and PowerShell are in [`examples/`](examples/).
+None of the libraries has third-party dependencies, and the Python and JavaScript packages include the `tincomply` command-line tool.
+
+## Examples in ten languages
+
+<p align="center"><a href="examples/"><img src="assets/examples.svg" alt="TIN Comply API examples in cURL, Python, JavaScript, C#, Go, Java, PHP, Ruby, Rust and PowerShell" width="100%"></a></p>
+
+Not using Python, JavaScript or .NET? You do not need a library. Every example below is one short file that calls the API directly, so you can copy it into your project.
+
+| | | | | |
+|:---:|:---:|:---:|:---:|:---:|
+| [**cURL**](examples/curl/examples.sh) | [**Python**](examples/python/example.py) | [**JavaScript**](examples/javascript/example.mjs) | [**C#**](examples/csharp/Program.cs) | [**Go**](examples/go/main.go) |
+| [**Java**](examples/java/Example.java) | [**PHP**](examples/php/example.php) | [**Ruby**](examples/ruby/example.rb) | [**Rust**](examples/rust/src/main.rs) | [**PowerShell**](examples/powershell/example.ps1) |
+
+Beyond the basics, the [recipes](examples/recipes/) show complete tasks:
+
+| Recipe | What it shows |
+|---|---|
+| [Vendor onboarding](examples/recipes/python/vendor_onboarding.py) ([JavaScript](examples/recipes/javascript/vendor-onboarding.mjs)) | TIN match, sanctions screening and address validation in one check, then an approve or review decision |
+| [Check a CSV of vendors](examples/recipes/python/screen_csv.py) | Read a file, check every row, write a results file |
+| [Results that are not ready](examples/recipes/python/pending_results.py) | Keep the check id and pick up the final answer later |
+| [Server endpoint](examples/recipes/javascript/express-endpoint.mjs) | Keep your API key on the server and return only what the browser needs |
 
 ## Get an API key
 
@@ -169,6 +197,11 @@ except ValidationError as error:
 
 Call the API from your back end. A key placed in a web page or mobile app is visible to anyone who uses it. See [SECURITY.md](SECURITY.md).
 
+## OpenAPI and Postman
+
+- [`openapi/openapi.json`](openapi/) is the OpenAPI 3 description of the API. Use it to generate a client in a language not covered here, or load it into an AI coding tool. The live copy is at https://www.tincomply.com/help-center/api/openapi.json.
+- A ready-made [Postman collection](https://www.tincomply.com/help-center/api/tin-comply-api.postman_collection.json) is available from the API reference.
+
 ## Repository layout
 
 | Folder | Contents |
@@ -176,14 +209,14 @@ Call the API from your back end. A key placed in a web page or mobile app is vis
 | [`python/`](python/) | The Python package and its tests |
 | [`js/`](js/) | The JavaScript and TypeScript package and its tests |
 | [`csharp/`](csharp/) | The .NET package and its tests |
-| [`examples/`](examples/) | Short, runnable examples in ten languages |
-| [`openapi/`](openapi/) | The OpenAPI description of the API, for Postman, code generators and AI tools |
+| [`examples/`](examples/) | Examples in ten languages, and recipes for complete tasks |
+| [`openapi/`](openapi/) | The OpenAPI description of the API |
 
 ## Help
 
 - API reference: https://www.tincomply.com/help-center/api
 - Service status: https://www.tincomply.com/status
-- Questions: support@tincomply.com
+- Questions about the API or these libraries: dev@tincomply.com
 - Bugs in these libraries: [open an issue](https://github.com/TINComply/tincomply/issues)
 
 ## License

@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest an improvement to a library, the command-line tool or the examples
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like, and what would it let you do?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part?
+      options: [Python library, JavaScript library, .NET library, Command-line tool, Examples, A new language]

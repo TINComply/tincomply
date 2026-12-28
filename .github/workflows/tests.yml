@@ -67,5 +67,9 @@ jobs:
         run: ruby -c examples/ruby/example.rb
       - name: Rust
         run: cargo check --manifest-path examples/rust/Cargo.toml
+      - name: Recipes
+        run: |
+          python -m py_compile examples/recipes/python/*.py examples/python/example.py
+          for f in examples/recipes/javascript/*.mjs examples/javascript/example.mjs; do node --check "$f"; done
       - name: Shell
         run: sh -n examples/curl/examples.sh

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: API reference
+    url: https://www.tincomply.com/help-center/api
+    about: Every endpoint and field, with samples.
+  - name: Account, billing or API key help
+    url: https://www.tincomply.com/contact
+    about: Contact TIN Comply support. Please do not post account details in an issue.
+  - name: Report a security problem
+    url: https://github.com/TINComply/tincomply/blob/main/SECURITY.md
+    about: Please report security problems privately.
