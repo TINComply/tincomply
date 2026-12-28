@@ -4,7 +4,7 @@
 
 ## What to use it for
 
-- **Postman or Insomnia:** import the file to get every request ready to send. A ready-made [Postman collection](https://www.tincomply.com/help-center/api/tin-comply-api.postman_collection.json) is also available.
+- **Postman or Insomnia:** import the file to get every request ready to send. A ready-made collection is in the [TIN Comply API workspace on Postman](https://www.postman.com/tincomply-api/tin-comply-api/overview), and as a [file](https://www.tincomply.com/help-center/api/tin-comply-api.postman_collection.json).
 - **A client in another language:** feed it to a generator such as OpenAPI Generator.
 - **AI coding tools:** give the file to your assistant so it knows the exact fields.
 - **Contract tests:** validate your stored responses against the schemas.

@@ -259,7 +259,7 @@ Details: [Connect AI assistants to TIN Comply](https://www.tincomply.com/product
 ## OpenAPI and Postman
 
 - [`openapi/openapi.json`](openapi/) is the OpenAPI 3 description of the API. Use it to generate a client in a language not covered here, or load it into an AI coding tool. The live copy is at https://www.tincomply.com/help-center/api/openapi.json.
-- A ready-made [Postman collection](https://www.tincomply.com/help-center/api/tin-comply-api.postman_collection.json) is available from the API reference.
+- The [TIN Comply API workspace on Postman](https://www.postman.com/tincomply-api/tin-comply-api/overview) has every request ready to send: fork the collection, set the `apiKey` variable and run it. The same collection is available as a [file](https://www.tincomply.com/help-center/api/tin-comply-api.postman_collection.json).
 
 ## Repository layout
 
