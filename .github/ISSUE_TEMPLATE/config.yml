@@ -6,6 +6,3 @@ contact_links:
   - name: Account, billing or API key help
     url: https://www.tincomply.com/contact
     about: Contact TIN Comply support. Please do not post account details in an issue.
-  - name: Report a security problem
-    url: https://github.com/TINComply/tincomply/blob/main/SECURITY.md
-    about: Please report security problems privately.

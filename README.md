@@ -55,10 +55,22 @@ None of the libraries has third-party dependencies, and the Python and JavaScrip
 
 Not using Python, JavaScript or .NET? You do not need a library. Every example below is one short file that calls the API directly, so you can copy it into your project.
 
-| | | | | |
-|:---:|:---:|:---:|:---:|:---:|
-| [**cURL**](examples/curl/examples.sh) | [**Python**](examples/python/example.py) | [**JavaScript**](examples/javascript/example.mjs) | [**C#**](examples/csharp/Program.cs) | [**Go**](examples/go/main.go) |
-| [**Java**](examples/java/Example.java) | [**PHP**](examples/php/example.php) | [**Ruby**](examples/ruby/example.rb) | [**Rust**](examples/rust/src/main.rs) | [**PowerShell**](examples/powershell/example.ps1) |
+<table align="center">
+  <tr>
+    <td align="center" width="150"><a href="examples/curl/examples.sh"><b>cURL</b></a></td>
+    <td align="center" width="150"><a href="examples/python/example.py"><b>Python</b></a></td>
+    <td align="center" width="150"><a href="examples/javascript/example.mjs"><b>JavaScript</b></a></td>
+    <td align="center" width="150"><a href="examples/csharp/Program.cs"><b>C#</b></a></td>
+    <td align="center" width="150"><a href="examples/go/main.go"><b>Go</b></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="150"><a href="examples/java/Example.java"><b>Java</b></a></td>
+    <td align="center" width="150"><a href="examples/php/example.php"><b>PHP</b></a></td>
+    <td align="center" width="150"><a href="examples/ruby/example.rb"><b>Ruby</b></a></td>
+    <td align="center" width="150"><a href="examples/rust/src/main.rs"><b>Rust</b></a></td>
+    <td align="center" width="150"><a href="examples/powershell/example.ps1"><b>PowerShell</b></a></td>
+  </tr>
+</table>
 
 Beyond the basics, the [recipes](examples/recipes/) show complete tasks:
 
