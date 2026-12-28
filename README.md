@@ -45,7 +45,7 @@ The starting point for developers using the [TIN Comply API](https://www.tincomp
 | Python 3.10+ | [tincomply-python](https://github.com/TINComply/tincomply-python) | `tincomply` on [PyPI](https://pypi.org/project/tincomply/) | `pip install tincomply` |
 | JavaScript and TypeScript (Node 18+) | [tincomply-node](https://github.com/TINComply/tincomply-node) | `tincomply` on [npm](https://www.npmjs.com/package/tincomply) | `npm install tincomply` |
 | .NET (8+ and .NET Standard 2.0) | [tincomply-dotnet](https://github.com/TINComply/tincomply-dotnet) | `TinComply` on [NuGet](https://www.nuget.org/packages/TinComply) | `dotnet add package TinComply` |
-| Java 11+ | [tincomply-java](https://github.com/TINComply/tincomply-java) | `com.tincomply:tincomply` on [Maven Central](https://central.sonatype.com/artifact/com.tincomply/tincomply) | `implementation 'com.tincomply:tincomply:0.1.1'` |
+| Java 11+ | [tincomply-java](https://github.com/TINComply/tincomply-java) | `com.tincomply:tincomply` on [Maven Central](https://central.sonatype.com/artifact/com.tincomply/tincomply) | `implementation 'com.tincomply:tincomply:0.1.2'` |
 | Go 1.21+ | [tincomply-go](https://github.com/TINComply/tincomply-go) | Go module | `go get github.com/TINComply/tincomply-go` |
 | PHP 8.1+ | [tincomply-php](https://github.com/TINComply/tincomply-php) | `tincomply/tincomply` on [Packagist](https://packagist.org/packages/tincomply/tincomply) | `composer require tincomply/tincomply` |
 
