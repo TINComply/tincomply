@@ -1,6 +1,4 @@
-<p align="center">
-  <a href="https://www.tincomply.com/help-center/api"><img src="assets/header.svg" alt="TIN Comply API client libraries for Python, JavaScript, .NET, Java, Go and PHP" width="100%"></a>
-</p>
+<p align="center"><a href="examples/"><img src="assets/examples.svg" alt="TIN Comply API examples in cURL, Python, JavaScript, C#, Go, Java, PHP, Ruby, Rust and PowerShell" width="100%"></a></p>
 
 <p align="center">
   <a href="https://pypi.org/project/tincomply/"><img src="https://img.shields.io/pypi/v/tincomply?label=PyPI&color=008496&logo=pypi&logoColor=white&v=2" alt="PyPI version"></a>
@@ -38,37 +36,7 @@ The starting point for developers using the [TIN Comply API](https://www.tincomp
 
 <p align="center"><sub>Each card opens that check's page in the API reference.</sub></p>
 
-## Libraries
-
-| Language | Repository | Package | Install |
-|---|---|---|---|
-| Python 3.10+ | [tincomply-python](https://github.com/TINComply/tincomply-python) | `tincomply` on [PyPI](https://pypi.org/project/tincomply/) | `pip install tincomply` |
-| JavaScript and TypeScript (Node 18+) | [tincomply-node](https://github.com/TINComply/tincomply-node) | `tincomply` on [npm](https://www.npmjs.com/package/tincomply) | `npm install tincomply` |
-| .NET (8+ and .NET Standard 2.0) | [tincomply-dotnet](https://github.com/TINComply/tincomply-dotnet) | `TinComply` on [NuGet](https://www.nuget.org/packages/TinComply) | `dotnet add package TinComply` |
-| Java 11+ | [tincomply-java](https://github.com/TINComply/tincomply-java) | `com.tincomply:tincomply` on [Maven Central](https://central.sonatype.com/artifact/com.tincomply/tincomply) | `implementation 'com.tincomply:tincomply:0.1.2'` |
-| Go 1.21+ | [tincomply-go](https://github.com/TINComply/tincomply-go) | Go module | `go get github.com/TINComply/tincomply-go` |
-| PHP 8.1+ | [tincomply-php](https://github.com/TINComply/tincomply-php) | `tincomply/tincomply` on [Packagist](https://packagist.org/packages/tincomply/tincomply) | `composer require tincomply/tincomply` |
-
-None of the libraries has third-party dependencies, and the Python and JavaScript packages include the `tincomply` command-line tool.
-
-Each library's README has its quick start, the full list of calls and how errors are reported. All six make the same calls and return the API's JSON response unchanged.
-
-## What teams use it for
-
-| Task | Checks used | Who runs it |
-|---|---|---|
-| **Vendor and supplier onboarding** | TIN verification against the IRS, OFAC and sanctions screening, USPS address validation, in one call | [Accounts payable](https://www.tincomply.com/industries/accounts-payable-vendor-management) and [procurement](https://www.tincomply.com/industries/procurement-vendor-management) |
-| **W-9 validation and 1099 filing** | IRS TIN and name matching before you file, to prevent B-notices (CP2100), penalties and backup withholding | [Tax compliance](https://www.tincomply.com/industries/tax-compliance) and [payroll](https://www.tincomply.com/industries/payroll-hr) |
-| **KYB at account opening** | EIN verification, company details, sanctions and watchlist screening, GIIN and LEI validation | [Banks and lenders](https://www.tincomply.com/industries/banking-financial-services), [fintech and crypto](https://www.tincomply.com/industries/crypto-fintech) |
-| **Contractor and seller signup** | TIN matching at signup for 1099-NEC and 1099-K payees | [Gig platforms and marketplaces](https://www.tincomply.com/industries/gig-economy-1099-workforce) |
-| **Provider verification** | NPI registry lookup, Medicare enrollment and opt-out status | [Healthcare](https://www.tincomply.com/industries/healthcare-medical-services) |
-| **Carrier vetting** | FMCSA operating authority, insurance and safety by USDOT number | [Logistics and freight](https://www.tincomply.com/industries/logistics-supply-chain) |
-
-Every check is recorded in your account's request history, which gives you the audit trail for each decision. See [all industries](https://www.tincomply.com/industries).
-
 ## Examples in ten languages
-
-<p align="center"><a href="examples/"><img src="assets/examples.svg" alt="TIN Comply API examples in cURL, Python, JavaScript, C#, Go, Java, PHP, Ruby, Rust and PowerShell" width="100%"></a></p>
 
 Not using one of the libraries? You do not need a library. Every example below is one short file that calls the API directly, so you can copy it into your project.
 
@@ -110,6 +78,23 @@ Beyond the basics, the [recipes](examples/recipes/) show complete tasks:
 
 One call from your server goes to the TIN Comply API, which checks the sources you asked for and returns a single JSON response.
 
+## Libraries
+
+Prefer a library to calling the API directly? There is an official one for each of these languages, each in its own repository.
+
+| Language | Repository | Package | Install |
+|---|---|---|---|
+| Python 3.10+ | [tincomply-python](https://github.com/TINComply/tincomply-python) | `tincomply` on [PyPI](https://pypi.org/project/tincomply/) | `pip install tincomply` |
+| JavaScript and TypeScript (Node 18+) | [tincomply-node](https://github.com/TINComply/tincomply-node) | `tincomply` on [npm](https://www.npmjs.com/package/tincomply) | `npm install tincomply` |
+| .NET (8+ and .NET Standard 2.0) | [tincomply-dotnet](https://github.com/TINComply/tincomply-dotnet) | `TinComply` on [NuGet](https://www.nuget.org/packages/TinComply) | `dotnet add package TinComply` |
+| Java 11+ | [tincomply-java](https://github.com/TINComply/tincomply-java) | `com.tincomply:tincomply` on [Maven Central](https://central.sonatype.com/artifact/com.tincomply/tincomply) | `implementation 'com.tincomply:tincomply:0.1.2'` |
+| Go 1.21+ | [tincomply-go](https://github.com/TINComply/tincomply-go) | Go module | `go get github.com/TINComply/tincomply-go` |
+| PHP 8.1+ | [tincomply-php](https://github.com/TINComply/tincomply-php) | `tincomply/tincomply` on [Packagist](https://packagist.org/packages/tincomply/tincomply) | `composer require tincomply/tincomply` |
+
+None of the libraries has third-party dependencies, and the Python and JavaScript packages include the `tincomply` command-line tool.
+
+Each library's README has its quick start, the full list of calls and how errors are reported. All six make the same calls and return the API's JSON response unchanged.
+
 ## Keep your key on the server
 
 Call the API from your back end. A key placed in a web page or mobile app is visible to anyone who uses it. See [SECURITY.md](SECURITY.md).
@@ -118,6 +103,19 @@ Call the API from your back end. A key placed in a web page or mobile app is vis
 
 - [`openapi/openapi.json`](openapi/) is the OpenAPI 3 description of the API. Use it to generate a client in a language not covered here, or load it into an AI coding tool. The live copy is at https://www.tincomply.com/help-center/api/openapi.json.
 - The [TIN Comply API workspace on Postman](https://www.postman.com/tincomply-api/tin-comply-api/overview) has every request ready to send: fork the collection, set the `apiKey` variable and run it. The same collection is available as a [file](https://www.tincomply.com/help-center/api/tin-comply-api.postman_collection.json).
+
+## What teams use it for
+
+| Task | Checks used | Who runs it |
+|---|---|---|
+| **Vendor and supplier onboarding** | TIN verification against the IRS, OFAC and sanctions screening, USPS address validation, in one call | [Accounts payable](https://www.tincomply.com/industries/accounts-payable-vendor-management) and [procurement](https://www.tincomply.com/industries/procurement-vendor-management) |
+| **W-9 validation and 1099 filing** | IRS TIN and name matching before you file, to prevent B-notices (CP2100), penalties and backup withholding | [Tax compliance](https://www.tincomply.com/industries/tax-compliance) and [payroll](https://www.tincomply.com/industries/payroll-hr) |
+| **KYB at account opening** | EIN verification, company details, sanctions and watchlist screening, GIIN and LEI validation | [Banks and lenders](https://www.tincomply.com/industries/banking-financial-services), [fintech and crypto](https://www.tincomply.com/industries/crypto-fintech) |
+| **Contractor and seller signup** | TIN matching at signup for 1099-NEC and 1099-K payees | [Gig platforms and marketplaces](https://www.tincomply.com/industries/gig-economy-1099-workforce) |
+| **Provider verification** | NPI registry lookup, Medicare enrollment and opt-out status | [Healthcare](https://www.tincomply.com/industries/healthcare-medical-services) |
+| **Carrier vetting** | FMCSA operating authority, insurance and safety by USDOT number | [Logistics and freight](https://www.tincomply.com/industries/logistics-supply-chain) |
+
+Every check is recorded in your account's request history, which gives you the audit trail for each decision. See [all industries](https://www.tincomply.com/industries).
 
 ## In this repository
 
