@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/tincomply/"><img src="https://img.shields.io/pypi/v/tincomply?label=PyPI&color=008496" alt="PyPI version"></a>
-  <a href="https://www.npmjs.com/package/tincomply"><img src="https://img.shields.io/npm/v/tincomply?label=npm&color=008496" alt="npm version"></a>
-  <a href="https://www.nuget.org/packages/TinComply"><img src="https://img.shields.io/nuget/v/TinComply?label=NuGet&color=008496" alt="NuGet version"></a>
+  <a href="https://pypi.org/project/tincomply/"><img src="https://img.shields.io/pypi/v/tincomply?label=PyPI&color=008496&logo=pypi&logoColor=white" alt="PyPI version"></a>
+  <a href="https://www.npmjs.com/package/tincomply"><img src="https://img.shields.io/npm/v/tincomply?label=npm&color=008496&logo=npm" alt="npm version"></a>
+  <a href="https://www.nuget.org/packages/TinComply"><img src="https://img.shields.io/nuget/v/TinComply?label=NuGet&color=008496&logo=nuget" alt="NuGet version"></a>
   <a href="https://github.com/TINComply/tincomply/actions/workflows/tests.yml"><img src="https://github.com/TINComply/tincomply/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-29D96B" alt="MIT license"></a>
 </p>
@@ -21,7 +21,19 @@ Official client libraries, a command-line tool and examples for the [TIN Comply 
   <a href="https://www.tincomply.com/status"><b>Service status</b></a>
 </p>
 
-<p align="center"><img src="assets/checks.svg" alt="The checks available through the TIN Comply API: IRS TIN matching, EIN lookup, sanctions screening, address validation, company details, NPI and Medicare, FMCSA carriers, GIIN and LEI" width="100%"></p>
+<p align="center">
+  <a href="https://www.tincomply.com/help-center/api-irs-tin-name-matching"><img src="assets/checks/tin-matching.svg" alt="IRS TIN matching: Confirm a TIN and name with the IRS" width="24%"></a>
+  <a href="https://www.tincomply.com/help-center/api-company-ein-lookup-by-name"><img src="assets/checks/ein-lookup.svg" alt="EIN lookup: Find a company by EIN, or an EIN by name" width="24%"></a>
+  <a href="https://www.tincomply.com/help-center/api-list-sanctions"><img src="assets/checks/sanctions.svg" alt="Sanctions screening: OFAC SDN and 330+ other watchlists" width="24%"></a>
+  <a href="https://www.tincomply.com/help-center/api-address-validation"><img src="assets/checks/address.svg" alt="Address validation: USPS standardization and confirmation" width="24%"></a>
+  <br>
+  <a href="https://www.tincomply.com/help-center/api-company-details-lookup-by-name-address"><img src="assets/checks/company-details.svg" alt="Company details: Match a business by name and address" width="24%"></a>
+  <a href="https://www.tincomply.com/help-center/api-npi-registry"><img src="assets/checks/npi-medicare.svg" alt="NPI and Medicare: Provider registry, enrollment, opt-out" width="24%"></a>
+  <a href="https://www.tincomply.com/help-center/api-fmcsa-carrier"><img src="assets/checks/carriers.svg" alt="FMCSA carriers: Operating authority, insurance, safety" width="24%"></a>
+  <a href="https://www.tincomply.com/help-center/api-legal-entity-identifier"><img src="assets/checks/giin-lei.svg" alt="GIIN and LEI: FATCA and legal entity identifiers" width="24%"></a>
+</p>
+
+<p align="center"><sub>Each card opens that check's page in the API reference.</sub></p>
 
 ## Contents
 
