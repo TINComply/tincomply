@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.tincomply.com/help-center/api"><img src="assets/header.svg" alt="TIN Comply API client libraries for Python, JavaScript and .NET" width="100%"></a>
+  <a href="https://www.tincomply.com/help-center/api"><img src="assets/header.svg" alt="TIN Comply API client libraries for Python, JavaScript, .NET, Java, Go and PHP" width="100%"></a>
 </p>
 
 <p align="center">
@@ -13,9 +13,9 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-29D96B" alt="MIT license"></a>
 </p>
 
-# TIN Comply API client libraries
+# TIN Comply API: examples and developer resources
 
-Official client libraries, a command-line tool and examples for the [TIN Comply API](https://www.tincomply.com/help-center/api): IRS TIN and name matching, EIN lookup, sanctions and watchlist screening, address validation, and provider and carrier checks.
+The starting point for developers using the [TIN Comply API](https://www.tincomply.com/help-center/api): IRS TIN and name matching, EIN lookup, sanctions and watchlist screening, address validation, and provider and carrier checks. Here you will find the official libraries, examples in ten languages, recipes for complete tasks and the OpenAPI description.
 
 <p align="center">
   <a href="https://www.tincomply.com/help-center/api"><b>API reference</b></a> ·
@@ -38,11 +38,7 @@ Official client libraries, a command-line tool and examples for the [TIN Comply 
 
 <p align="center"><sub>Each card opens that check's page in the API reference.</sub></p>
 
-## Contents
-
-[Install](#install) · [What teams use it for](#what-teams-use-it-for) · [Examples in ten languages](#examples-in-ten-languages) · [Get an API key](#get-an-api-key) · [Quick start](#quick-start) · [How it works](#how-it-works) · [What you can call](#what-you-can-call) · [Results that are not ready](#when-a-result-is-not-ready) · [Errors](#errors) · [AI assistants](#ai-assistants) · [OpenAPI and Postman](#openapi-and-postman) · [Repositories](#repositories)
-
-## Install
+## Libraries
 
 | Language | Repository | Package | Install |
 |---|---|---|---|
@@ -54,6 +50,8 @@ Official client libraries, a command-line tool and examples for the [TIN Comply 
 | PHP 8.1+ | [tincomply-php](https://github.com/TINComply/tincomply-php) | `tincomply/tincomply` on [Packagist](https://packagist.org/packages/tincomply/tincomply) | `composer require tincomply/tincomply` |
 
 None of the libraries has third-party dependencies, and the Python and JavaScript packages include the `tincomply` command-line tool.
+
+Each library's README has its quick start, the full list of calls and how errors are reported. All six make the same calls and return the API's JSON response unchanged.
 
 ## What teams use it for
 
@@ -106,175 +104,30 @@ Beyond the basics, the [recipes](examples/recipes/) show complete tasks:
 2. In the portal, open **Admin > API Key Management** and add a key with the **Validate** and **History** permissions.
 3. Put it in the `TINCOMPLY_API_KEY` environment variable. Every library and the command-line tool read it from there.
 
-## Quick start
-
-**Python**
-
-```python
-from tincomply import TinComply, irs_match
-
-client = TinComply()  # reads TINCOMPLY_API_KEY
-response = client.tin_match("13-0871985", "International Business Machines Corp")
-
-print(response["irsTinNameMatchingResult"]["message"])
-print("Match:", irs_match(response))
-```
-
-**JavaScript**
-
-```js
-import { TinComply, irsMatch } from "tincomply";
-
-const client = new TinComply(); // reads TINCOMPLY_API_KEY
-const response = await client.tinMatch("13-0871985", "International Business Machines Corp");
-
-console.log(response.irsTinNameMatchingResult.message);
-console.log("Match:", irsMatch(response));
-```
-
-**C#**
-
-```csharp
-using TinComply;
-
-using var client = new TinComplyClient(); // reads TINCOMPLY_API_KEY
-var response = await client.TinMatchAsync("13-0871985", "International Business Machines Corp");
-
-Console.WriteLine(response.GetProperty("irsTinNameMatchingResult").GetProperty("message"));
-Console.WriteLine($"Match: {TinComplyClient.IrsMatch(response)}");
-```
-
-**Command line** (installed with the Python and JavaScript packages)
-
-```sh
-tincomply tin-match --tin 13-0871985 --name "International Business Machines Corp"
-tincomply sanctions --name "Acme Supply LLC"
-tincomply status
-```
-
-<p align="center"><img src="assets/terminal.svg" alt="The tincomply command running an IRS TIN match and printing the JSON result" width="100%"></p>
-
-Without installing anything: `npx tincomply status` or `pipx run tincomply status`.
-
-Quick starts for the other libraries: [Java](https://github.com/TINComply/tincomply-java#use), [Go](https://github.com/TINComply/tincomply-go#use), [PHP](https://github.com/TINComply/tincomply-php#use).
-
 ## How it works
 
 <p align="center"><img src="assets/how-it-works.svg" alt="Your application calls a TIN Comply library, which calls the TIN Comply API, which checks IRS, sanctions, address and registry sources and returns one JSON response" width="100%"></p>
 
 One call from your server goes to the TIN Comply API, which checks the sources you asked for and returns a single JSON response.
 
-## What you can call
-
-| Check | Python | JavaScript | C# | Command |
-|---|---|---|---|---|
-| IRS TIN and name matching | `tin_match` | `tinMatch` | `TinMatchAsync` | `tin-match` |
-| Company name lookup by EIN | `company_name_by_ein` | `companyNameByEin` | `CompanyNameByEinAsync` | `company-name` |
-| EIN lookup by company name | `ein_by_company_name` | `einByCompanyName` | `EinByCompanyNameAsync` | `ein-lookup` |
-| Reveal an EIN from a lookup | `reveal_ein` | `revealEin` | `RevealEinAsync` | `reveal-ein` |
-| USPS address validation | `validate_address` | `validateAddress` | `ValidateAddressAsync` | `address` |
-| Company details by name and address | `company_details` | `companyDetails` | `CompanyDetailsAsync` | `company-details` |
-| Sanctions and watchlist screening | `screen_sanctions` | `screenSanctions` | `ScreenSanctionsAsync` | `sanctions` |
-| FATCA GIIN validation | `validate_giin` | `validateGiin` | `ValidateGiinAsync` | `giin` |
-| Legal Entity Identifier validation | `validate_lei` | `validateLei` | `ValidateLeiAsync` | `lei` |
-| NPI registry lookup | `npi_lookup` | `npiLookup` | `NpiLookupAsync` | `npi` |
-| Medicare enrollment and opt-out | `medicare_enrollment` | `medicareEnrollment` | `MedicareEnrollmentAsync` | `medicare` |
-| FMCSA motor carrier verification | `carrier` | `carrier` | `CarrierAsync` | `carrier` |
-| Several services in one check | `validate` | `validate` | `ValidateAsync` | `validate` |
-| A check you already ran | `request_details` | `requestDetails` | `RequestDetailsAsync` | `details` |
-| Past checks | `history` | `history` | `HistoryAsync` | `history` |
-| Service status (no key needed) | `status`, `service_status` | `status`, `serviceStatus` | `StatusAsync`, `ServiceStatusAsync` | `status` |
-
-Every call returns the API's JSON response unchanged. The fields of each response are in the [API reference](https://www.tincomply.com/help-center/api) and in [`openapi/openapi.json`](openapi/openapi.json).
-
-Some services must be enabled on your account. Calling one that is not returns a 400 that says so.
-
-The [Java](https://github.com/TINComply/tincomply-java), [Go](https://github.com/TINComply/tincomply-go) and [PHP](https://github.com/TINComply/tincomply-php) libraries have the same calls, named in each language's style (`tinMatch`, `TinMatch`, `tinMatch`). Each repository's README lists them.
-
-## Several services in one check
-
-A call to `validate` uses one check, whether it runs one service or several.
-
-```python
-response = client.validate(
-    ["irs-tin-name-matching", "list-sanctions", "address-validation"],
-    tin="13-0871985",
-    name="International Business Machines Corp",
-    address="1 New Orchard Rd, Armonk NY 10504",
-)
-```
-
-## When a result is not ready
-
-Almost every result comes back in the same response. When an upstream source such as the IRS is unavailable, that service's result has `completed: false` and TIN Comply retries it automatically. Keep the response `id` and ask again later, or let the library wait for you:
-
-```python
-from tincomply import is_complete, pending_services
-
-response = client.tin_match("13-0871985", "International Business Machines Corp")
-if not is_complete(response):
-    print("Waiting on:", pending_services(response))
-    response = client.wait_for_result(response, timeout=300)  # polls request-details
-```
-
-`request_details` and `history` need a key with the History permission, and do not use a check.
-
-## Errors
-
-| Status | Python | JavaScript | C# |
-|---|---|---|---|
-| 400 invalid request | `ValidationError` | `ValidationError` | `ValidationException` |
-| 401 key missing, wrong or lacking permission | `AuthenticationError` | `AuthenticationError` | `AuthenticationException` |
-| 404 id not found | `NotFoundError` | `NotFoundError` | `NotFoundException` |
-| Any other error status | `ApiError` | `ApiError` | `ApiException` |
-| API unreachable or timed out | `ConnectionFailed` | `ConnectionFailed` | `ConnectionFailedException` |
-
-Java, Go and PHP: see the Errors section of the [Java](https://github.com/TINComply/tincomply-java#errors), [Go](https://github.com/TINComply/tincomply-go#errors) and [PHP](https://github.com/TINComply/tincomply-php#errors) READMEs.
-
-A validation error lists the problems by field:
-
-```python
-from tincomply import ValidationError
-
-try:
-    client.tin_match("123456789", "Acme Supply LLC")
-except ValidationError as error:
-    print(error.errors)   # {"tin": ["TIN is invalid."]}
-```
-
 ## Keep your key on the server
 
 Call the API from your back end. A key placed in a web page or mobile app is visible to anyone who uses it. See [SECURITY.md](SECURITY.md).
-
-## AI assistants
-
-TIN Comply also runs an MCP server, so Claude, ChatGPT, Cursor and other AI assistants can run the same checks when you ask in plain language, for example "run a TIN match on this W-9 and screen the vendor against sanctions".
-
-- **Connect:** add a custom connector in your assistant and paste `https://www.tincomply.com/mcp`. There is nothing to install and no API key to paste.
-- **Authorization:** OAuth 2.1 with PKCE. You sign in on a TIN Comply page, approve what the assistant may do, and can revoke the connection at any time.
-- **Records:** calls use your account's checks and appear in the same request history as API calls.
-
-Details: [Connect AI assistants to TIN Comply](https://www.tincomply.com/product/ai-connections).
 
 ## OpenAPI and Postman
 
 - [`openapi/openapi.json`](openapi/) is the OpenAPI 3 description of the API. Use it to generate a client in a language not covered here, or load it into an AI coding tool. The live copy is at https://www.tincomply.com/help-center/api/openapi.json.
 - The [TIN Comply API workspace on Postman](https://www.postman.com/tincomply-api/tin-comply-api/overview) has every request ready to send: fork the collection, set the `apiKey` variable and run it. The same collection is available as a [file](https://www.tincomply.com/help-center/api/tin-comply-api.postman_collection.json).
 
-## Repositories
+## In this repository
 
-Each library lives in its own repository, with its source, tests and releases. This repository is the starting point: the overview, the examples and the API description.
-
-| Repository | Contents |
+| Folder | Contents |
 |---|---|
-| [tincomply-python](https://github.com/TINComply/tincomply-python) | The Python library and command-line tool |
-| [tincomply-node](https://github.com/TINComply/tincomply-node) | The JavaScript and TypeScript library and command-line tool |
-| [tincomply-dotnet](https://github.com/TINComply/tincomply-dotnet) | The .NET library |
-| [tincomply-java](https://github.com/TINComply/tincomply-java) | The Java library |
-| [tincomply-go](https://github.com/TINComply/tincomply-go) | The Go module |
-| [tincomply-php](https://github.com/TINComply/tincomply-php) | The PHP library |
-| [`examples/`](examples/) (here) | Examples in ten languages, and recipes for complete tasks |
-| [`openapi/`](openapi/) (here) | The OpenAPI description of the API |
+| [`examples/`](examples/) | A complete example in each of ten languages |
+| [`examples/recipes/`](examples/recipes/) | Complete tasks, such as vendor onboarding and checking a CSV of vendors |
+| [`openapi/`](openapi/) | The OpenAPI description of the API |
+
+The libraries themselves are in their own repositories, listed under [Libraries](#libraries).
 
 ## Help
 
