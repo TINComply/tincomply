@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Official Python client for the TIN Comply API: IRS TIN matching, EIN lookup, sanctions screening, address validation and more."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "TIN Comply", email = "dev@tincomply.com" }]
 keywords = ["tin matching", "irs", "ein lookup", "ofac", "sanctions screening", "w-9", "1099", "vendor validation", "compliance"]
 classifiers = [

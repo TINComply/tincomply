@@ -2,7 +2,7 @@
 
 Official Python client for the [TIN Comply API](https://www.tincomply.com/help-center/api): IRS TIN and name matching, EIN lookup, sanctions and watchlist screening, address validation, and provider and carrier checks.
 
-No dependencies. Python 3.9 or later.
+No dependencies. Python 3.10 or later.
 
 ```sh
 pip install tincomply

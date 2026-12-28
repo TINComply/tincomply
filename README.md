@@ -23,7 +23,7 @@ Official client libraries, a command-line tool and examples for the [TIN Comply 
 
 | Language | Package | Install |
 |---|---|---|
-| Python 3.9+ | [`tincomply`](python/) | `pip install tincomply` |
+| Python 3.10+ | [`tincomply`](python/) | `pip install tincomply` |
 | JavaScript and TypeScript (Node 18+) | [`tincomply`](js/) | `npm install tincomply` |
 | .NET (8+ and .NET Standard 2.0) | [`TinComply`](csharp/) | `dotnet add package TinComply` |
 
