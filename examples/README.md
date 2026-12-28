@@ -34,7 +34,7 @@ Run these from the `examples` folder.
 | Rust | [`rust/src/main.rs`](rust/src/main.rs) | `cargo run --manifest-path rust/Cargo.toml` | `reqwest` and `serde_json` |
 | PowerShell | [`powershell/example.ps1`](powershell/example.ps1) | `pwsh powershell/example.ps1` | PowerShell 5.1 or later |
 
-The Python, JavaScript and C# examples use the TIN Comply library. The others call the API directly over HTTPS, so you can see exactly what is sent. Java, Go and PHP also have libraries if you prefer one: see [`java/`](../java/), [`go/`](../go/) and [`php/`](../php/).
+The Python, JavaScript and C# examples use the TIN Comply library. The others call the API directly over HTTPS, so you can see exactly what is sent. Java, Go and PHP also have libraries if you prefer one: see [tincomply-java](https://github.com/TINComply/tincomply-java), [tincomply-go](https://github.com/TINComply/tincomply-go) and [tincomply-php](https://github.com/TINComply/tincomply-php).
 
 ### What you will see
 

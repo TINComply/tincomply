@@ -7,7 +7,7 @@
   <a href="https://www.npmjs.com/package/tincomply"><img src="https://img.shields.io/npm/v/tincomply?label=npm&color=008496&logo=npm" alt="npm version"></a>
   <a href="https://www.nuget.org/packages/TinComply"><img src="https://img.shields.io/nuget/v/TinComply?label=NuGet&color=008496&logo=nuget" alt="NuGet version"></a>
   <a href="https://central.sonatype.com/artifact/com.tincomply/tincomply"><img src="https://img.shields.io/maven-central/v/com.tincomply/tincomply?label=Maven%20Central&color=008496&logo=apachemaven&logoColor=white" alt="Maven Central version"></a>
-  <a href="https://pkg.go.dev/github.com/TINComply/tincomply/go"><img src="https://img.shields.io/badge/Go-v0.1.1-008496?logo=go&logoColor=white" alt="Go module version"></a>
+  <a href="https://pkg.go.dev/github.com/TINComply/tincomply-go"><img src="https://img.shields.io/github/v/tag/TINComply/tincomply-go?label=Go&color=008496&logo=go&logoColor=white" alt="Go module version"></a>
   <a href="https://packagist.org/packages/tincomply/tincomply"><img src="https://img.shields.io/packagist/v/tincomply/tincomply?label=Packagist&color=008496&logo=packagist&logoColor=white" alt="Packagist version"></a>
   <a href="https://github.com/TINComply/tincomply/actions/workflows/tests.yml"><img src="https://github.com/TINComply/tincomply/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-29D96B" alt="MIT license"></a>
@@ -40,18 +40,18 @@ Official client libraries, a command-line tool and examples for the [TIN Comply 
 
 ## Contents
 
-[Install](#install) · [What teams use it for](#what-teams-use-it-for) · [Examples in ten languages](#examples-in-ten-languages) · [Get an API key](#get-an-api-key) · [Quick start](#quick-start) · [How it works](#how-it-works) · [What you can call](#what-you-can-call) · [Results that are not ready](#when-a-result-is-not-ready) · [Errors](#errors) · [AI assistants](#ai-assistants) · [OpenAPI and Postman](#openapi-and-postman)
+[Install](#install) · [What teams use it for](#what-teams-use-it-for) · [Examples in ten languages](#examples-in-ten-languages) · [Get an API key](#get-an-api-key) · [Quick start](#quick-start) · [How it works](#how-it-works) · [What you can call](#what-you-can-call) · [Results that are not ready](#when-a-result-is-not-ready) · [Errors](#errors) · [AI assistants](#ai-assistants) · [OpenAPI and Postman](#openapi-and-postman) · [Repositories](#repositories)
 
 ## Install
 
-| Language | Package | Install |
-|---|---|---|
-| Python 3.10+ | [`tincomply`](python/) on [PyPI](https://pypi.org/project/tincomply/) | `pip install tincomply` |
-| JavaScript and TypeScript (Node 18+) | [`tincomply`](js/) on [npm](https://www.npmjs.com/package/tincomply) | `npm install tincomply` |
-| .NET (8+ and .NET Standard 2.0) | [`TinComply`](csharp/) on [NuGet](https://www.nuget.org/packages/TinComply) | `dotnet add package TinComply` |
-| Java 11+ | [`com.tincomply:tincomply`](java/) on [Maven Central](https://central.sonatype.com/artifact/com.tincomply/tincomply) | `implementation 'com.tincomply:tincomply:0.1.1'` |
-| Go 1.21+ | [`tincomply`](go/) module | `go get github.com/TINComply/tincomply/go` |
-| PHP 8.1+ | [`tincomply/tincomply`](php/) on [Packagist](https://packagist.org/packages/tincomply/tincomply) | `composer require tincomply/tincomply` |
+| Language | Repository | Package | Install |
+|---|---|---|---|
+| Python 3.10+ | [tincomply-python](https://github.com/TINComply/tincomply-python) | `tincomply` on [PyPI](https://pypi.org/project/tincomply/) | `pip install tincomply` |
+| JavaScript and TypeScript (Node 18+) | [tincomply-node](https://github.com/TINComply/tincomply-node) | `tincomply` on [npm](https://www.npmjs.com/package/tincomply) | `npm install tincomply` |
+| .NET (8+ and .NET Standard 2.0) | [tincomply-dotnet](https://github.com/TINComply/tincomply-dotnet) | `TinComply` on [NuGet](https://www.nuget.org/packages/TinComply) | `dotnet add package TinComply` |
+| Java 11+ | [tincomply-java](https://github.com/TINComply/tincomply-java) | `com.tincomply:tincomply` on [Maven Central](https://central.sonatype.com/artifact/com.tincomply/tincomply) | `implementation 'com.tincomply:tincomply:0.1.1'` |
+| Go 1.21+ | [tincomply-go](https://github.com/TINComply/tincomply-go) | Go module | `go get github.com/TINComply/tincomply-go` |
+| PHP 8.1+ | [tincomply-php](https://github.com/TINComply/tincomply-php) | `tincomply/tincomply` on [Packagist](https://packagist.org/packages/tincomply/tincomply) | `composer require tincomply/tincomply` |
 
 None of the libraries has third-party dependencies, and the Python and JavaScript packages include the `tincomply` command-line tool.
 
@@ -156,7 +156,7 @@ tincomply status
 
 Without installing anything: `npx tincomply status` or `pipx run tincomply status`.
 
-Quick starts for the other libraries: [Java](java/#use), [Go](go/#use), [PHP](php/#use).
+Quick starts for the other libraries: [Java](https://github.com/TINComply/tincomply-java#use), [Go](https://github.com/TINComply/tincomply-go#use), [PHP](https://github.com/TINComply/tincomply-php#use).
 
 ## How it works
 
@@ -189,7 +189,7 @@ Every call returns the API's JSON response unchanged. The fields of each respons
 
 Some services must be enabled on your account. Calling one that is not returns a 400 that says so.
 
-The [Java](java/), [Go](go/) and [PHP](php/) libraries have the same calls, named in each language's style (`tinMatch`, `TinMatch`, `tinMatch`). Each folder's README lists them.
+The [Java](https://github.com/TINComply/tincomply-java), [Go](https://github.com/TINComply/tincomply-go) and [PHP](https://github.com/TINComply/tincomply-php) libraries have the same calls, named in each language's style (`tinMatch`, `TinMatch`, `tinMatch`). Each repository's README lists them.
 
 ## Several services in one check
 
@@ -229,7 +229,7 @@ if not is_complete(response):
 | Any other error status | `ApiError` | `ApiError` | `ApiException` |
 | API unreachable or timed out | `ConnectionFailed` | `ConnectionFailed` | `ConnectionFailedException` |
 
-Java, Go and PHP: see the Errors section of the [Java](java/#errors), [Go](go/#errors) and [PHP](php/#errors) READMEs.
+Java, Go and PHP: see the Errors section of the [Java](https://github.com/TINComply/tincomply-java#errors), [Go](https://github.com/TINComply/tincomply-go#errors) and [PHP](https://github.com/TINComply/tincomply-php#errors) READMEs.
 
 A validation error lists the problems by field:
 
@@ -261,25 +261,27 @@ Details: [Connect AI assistants to TIN Comply](https://www.tincomply.com/product
 - [`openapi/openapi.json`](openapi/) is the OpenAPI 3 description of the API. Use it to generate a client in a language not covered here, or load it into an AI coding tool. The live copy is at https://www.tincomply.com/help-center/api/openapi.json.
 - The [TIN Comply API workspace on Postman](https://www.postman.com/tincomply-api/tin-comply-api/overview) has every request ready to send: fork the collection, set the `apiKey` variable and run it. The same collection is available as a [file](https://www.tincomply.com/help-center/api/tin-comply-api.postman_collection.json).
 
-## Repository layout
+## Repositories
 
-| Folder | Contents |
+Each library lives in its own repository, with its source, tests and releases. This repository is the starting point: the overview, the examples and the API description.
+
+| Repository | Contents |
 |---|---|
-| [`python/`](python/) | The Python package and its tests |
-| [`js/`](js/) | The JavaScript and TypeScript package and its tests |
-| [`csharp/`](csharp/) | The .NET package and its tests |
-| [`java/`](java/) | The Java package and its tests |
-| [`go/`](go/) | The Go module and its tests |
-| [`php/`](php/) | The PHP package and its tests |
-| [`examples/`](examples/) | Examples in ten languages, and recipes for complete tasks |
-| [`openapi/`](openapi/) | The OpenAPI description of the API |
+| [tincomply-python](https://github.com/TINComply/tincomply-python) | The Python library and command-line tool |
+| [tincomply-node](https://github.com/TINComply/tincomply-node) | The JavaScript and TypeScript library and command-line tool |
+| [tincomply-dotnet](https://github.com/TINComply/tincomply-dotnet) | The .NET library |
+| [tincomply-java](https://github.com/TINComply/tincomply-java) | The Java library |
+| [tincomply-go](https://github.com/TINComply/tincomply-go) | The Go module |
+| [tincomply-php](https://github.com/TINComply/tincomply-php) | The PHP library |
+| [`examples/`](examples/) (here) | Examples in ten languages, and recipes for complete tasks |
+| [`openapi/`](openapi/) (here) | The OpenAPI description of the API |
 
 ## Help
 
 - API reference: https://www.tincomply.com/help-center/api
 - Service status: https://www.tincomply.com/status
 - Questions about the API or these libraries: dev@tincomply.com
-- Bugs in these libraries: [open an issue](https://github.com/TINComply/tincomply/issues)
+- Bugs in a library: open an issue in that library's repository. Anything else: [open an issue here](https://github.com/TINComply/tincomply/issues)
 
 ## License
 

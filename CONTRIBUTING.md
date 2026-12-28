@@ -2,34 +2,16 @@
 
 Bug reports and pull requests are welcome.
 
-## Running the tests
+## Where things live
 
-The unit tests use a local stub server and never call the real API, so no key is needed.
-
-```sh
-# Python
-cd python && python -m unittest discover -s tests
-
-# JavaScript (Node 18 or later)
-cd js && npm test
-
-# .NET
-cd csharp && dotnet test tests/TinComply.Tests
-
-# Java (11 or later, with Maven)
-cd java && mvn test
-
-# Go
-cd go && go test ./...
-
-# PHP (8.1 or later), from the repository root
-php php/tests/run.php
-```
+Each library has its own repository, with its own tests and issue tracker:
+[Python](https://github.com/TINComply/tincomply-python), [JavaScript](https://github.com/TINComply/tincomply-node), [.NET](https://github.com/TINComply/tincomply-dotnet), [Java](https://github.com/TINComply/tincomply-java), [Go](https://github.com/TINComply/tincomply-go) and [PHP](https://github.com/TINComply/tincomply-php).
+This repository holds the examples, the recipes and the OpenAPI description. Each library's README says how to run its tests.
 
 ## Ground rules
 
 - Use made-up names and the sample identifiers from the API docs in tests and examples. Never a real person's TIN.
 - Never commit an API key.
 - The libraries stay in step: a change to one usually needs the same change in the others,
-  plus a line in `CHANGELOG.md`.
+  plus a line in each `CHANGELOG.md`.
 - The libraries cover the endpoints in `openapi/openapi.json`, which mirrors the published API reference.

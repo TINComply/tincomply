@@ -15,6 +15,5 @@ obj/
 .vs/
 .idea/
 .DS_Store
-!js/bin/
 target/
 Cargo.lock

@@ -3,6 +3,11 @@
 All notable changes to the TIN Comply client libraries are recorded here.
 The packages share one version number.
 
+## After 0.1.1
+
+- Each library moved to its own repository: tincomply-python, tincomply-node, tincomply-dotnet, tincomply-java, tincomply-go and tincomply-php. Each keeps its own changelog from here on.
+- The Go module path is now `github.com/TINComply/tincomply-go`. The old path `github.com/TINComply/tincomply/go` stays at v0.1.1.
+
 ## 0.1.1
 
 - Go module `github.com/TINComply/tincomply/go` and PHP package `tincomply/tincomply`.
