@@ -12,4 +12,4 @@ body:
     id: area
     attributes:
       label: Which part?
-      options: [Python library, JavaScript library, .NET library, Command-line tool, Examples, A new language]
+      options: [Python library, JavaScript library, .NET library, Java library, Go library, PHP library, Command-line tool, Examples, A new language]

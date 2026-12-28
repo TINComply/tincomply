@@ -6,6 +6,7 @@ The packages share one version number.
 ## 0.1.1
 
 - Go module `github.com/TINComply/tincomply/go` and PHP package `tincomply/tincomply`.
+- Java library `com.tincomply:tincomply` on Maven Central.
 - README: what teams use the API for, and connecting AI assistants through the MCP server.
 - Recipes: vendor onboarding, checking a CSV of vendors, results that are not ready, and a server endpoint.
 - Issue and pull request templates, a code of conduct and an OpenAPI guide.

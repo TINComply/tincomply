@@ -6,6 +6,7 @@
   <a href="https://pypi.org/project/tincomply/"><img src="https://img.shields.io/pypi/v/tincomply?label=PyPI&color=008496&logo=pypi&logoColor=white&v=2" alt="PyPI version"></a>
   <a href="https://www.npmjs.com/package/tincomply"><img src="https://img.shields.io/npm/v/tincomply?label=npm&color=008496&logo=npm" alt="npm version"></a>
   <a href="https://www.nuget.org/packages/TinComply"><img src="https://img.shields.io/nuget/v/TinComply?label=NuGet&color=008496&logo=nuget" alt="NuGet version"></a>
+  <a href="https://central.sonatype.com/artifact/com.tincomply/tincomply"><img src="https://img.shields.io/maven-central/v/com.tincomply/tincomply?label=Maven%20Central&color=008496&logo=apachemaven&logoColor=white" alt="Maven Central version"></a>
   <a href="https://pkg.go.dev/github.com/TINComply/tincomply/go"><img src="https://img.shields.io/badge/Go-v0.1.1-008496?logo=go&logoColor=white" alt="Go module version"></a>
   <a href="https://packagist.org/packages/tincomply/tincomply"><img src="https://img.shields.io/packagist/v/tincomply/tincomply?label=Packagist&color=008496&logo=packagist&logoColor=white" alt="Packagist version"></a>
   <a href="https://github.com/TINComply/tincomply/actions/workflows/tests.yml"><img src="https://github.com/TINComply/tincomply/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
@@ -48,6 +49,7 @@ Official client libraries, a command-line tool and examples for the [TIN Comply 
 | Python 3.10+ | [`tincomply`](python/) on [PyPI](https://pypi.org/project/tincomply/) | `pip install tincomply` |
 | JavaScript and TypeScript (Node 18+) | [`tincomply`](js/) on [npm](https://www.npmjs.com/package/tincomply) | `npm install tincomply` |
 | .NET (8+ and .NET Standard 2.0) | [`TinComply`](csharp/) on [NuGet](https://www.nuget.org/packages/TinComply) | `dotnet add package TinComply` |
+| Java 11+ | [`com.tincomply:tincomply`](java/) on [Maven Central](https://central.sonatype.com/artifact/com.tincomply/tincomply) | `implementation 'com.tincomply:tincomply:0.1.1'` |
 | Go 1.21+ | [`tincomply`](go/) module | `go get github.com/TINComply/tincomply/go` |
 | PHP 8.1+ | [`tincomply/tincomply`](php/) on [Packagist](https://packagist.org/packages/tincomply/tincomply) | `composer require tincomply/tincomply` |
 
@@ -154,6 +156,8 @@ tincomply status
 
 Without installing anything: `npx tincomply status` or `pipx run tincomply status`.
 
+Quick starts for the other libraries: [Java](java/#use), [Go](go/#use), [PHP](php/#use).
+
 ## How it works
 
 <p align="center"><img src="assets/how-it-works.svg" alt="Your application calls a TIN Comply library, which calls the TIN Comply API, which checks IRS, sanctions, address and registry sources and returns one JSON response" width="100%"></p>
@@ -184,6 +188,8 @@ One call from your server goes to the TIN Comply API, which checks the sources y
 Every call returns the API's JSON response unchanged. The fields of each response are in the [API reference](https://www.tincomply.com/help-center/api) and in [`openapi/openapi.json`](openapi/openapi.json).
 
 Some services must be enabled on your account. Calling one that is not returns a 400 that says so.
+
+The [Java](java/), [Go](go/) and [PHP](php/) libraries have the same calls, named in each language's style (`tinMatch`, `TinMatch`, `tinMatch`). Each folder's README lists them.
 
 ## Several services in one check
 
@@ -223,6 +229,8 @@ if not is_complete(response):
 | Any other error status | `ApiError` | `ApiError` | `ApiException` |
 | API unreachable or timed out | `ConnectionFailed` | `ConnectionFailed` | `ConnectionFailedException` |
 
+Java, Go and PHP: see the Errors section of the [Java](java/#errors), [Go](go/#errors) and [PHP](php/#errors) READMEs.
+
 A validation error lists the problems by field:
 
 ```python
@@ -260,6 +268,7 @@ Details: [Connect AI assistants to TIN Comply](https://www.tincomply.com/product
 | [`python/`](python/) | The Python package and its tests |
 | [`js/`](js/) | The JavaScript and TypeScript package and its tests |
 | [`csharp/`](csharp/) | The .NET package and its tests |
+| [`java/`](java/) | The Java package and its tests |
 | [`go/`](go/) | The Go module and its tests |
 | [`php/`](php/) | The PHP package and its tests |
 | [`examples/`](examples/) | Examples in ten languages, and recipes for complete tasks |

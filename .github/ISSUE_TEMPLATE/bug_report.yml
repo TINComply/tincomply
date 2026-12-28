@@ -10,7 +10,7 @@ body:
     id: area
     attributes:
       label: Which part?
-      options: [Python library, JavaScript library, .NET library, Command-line tool, An example, Documentation]
+      options: [Python library, JavaScript library, .NET library, Java library, Go library, PHP library, Command-line tool, An example, Documentation]
     validations:
       required: true
   - type: input
