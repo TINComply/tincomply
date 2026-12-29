@@ -23,15 +23,15 @@ The starting point for developers using the [TIN Comply API](https://www.tincomp
 </p>
 
 <p align="center">
-  <a href="https://www.tincomply.com/help-center/api-irs-tin-name-matching"><img src="assets/checks/tin-matching.svg" alt="IRS TIN matching: Confirm a TIN and name with the IRS" width="24%"></a>
-  <a href="https://www.tincomply.com/help-center/api-company-ein-lookup-by-name"><img src="assets/checks/ein-lookup.svg" alt="EIN lookup: Find a company by EIN, or an EIN by name" width="24%"></a>
-  <a href="https://www.tincomply.com/help-center/api-list-sanctions"><img src="assets/checks/sanctions.svg" alt="Sanctions screening: OFAC SDN and 330+ other watchlists" width="24%"></a>
-  <a href="https://www.tincomply.com/help-center/api-address-validation"><img src="assets/checks/address.svg" alt="Address validation: USPS standardization and confirmation" width="24%"></a>
+  <a href="https://www.tincomply.com/help-center/api-irs-tin-name-matching"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/checks/tin-matching-dark.svg"><img src="assets/checks/tin-matching.svg" alt="IRS TIN matching: Confirm a TIN and name with the IRS" width="24%"></picture></a>
+  <a href="https://www.tincomply.com/help-center/api-company-ein-lookup-by-name"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/checks/ein-lookup-dark.svg"><img src="assets/checks/ein-lookup.svg" alt="EIN lookup: Find a company by EIN, or an EIN by name" width="24%"></picture></a>
+  <a href="https://www.tincomply.com/help-center/api-list-sanctions"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/checks/sanctions-dark.svg"><img src="assets/checks/sanctions.svg" alt="Sanctions screening: OFAC SDN and 330+ other watchlists" width="24%"></picture></a>
+  <a href="https://www.tincomply.com/help-center/api-address-validation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/checks/address-dark.svg"><img src="assets/checks/address.svg" alt="Address validation: USPS standardization and confirmation" width="24%"></picture></a>
   <br>
-  <a href="https://www.tincomply.com/help-center/api-company-details-lookup-by-name-address"><img src="assets/checks/company-details.svg" alt="Company details: Match a business by name and address" width="24%"></a>
-  <a href="https://www.tincomply.com/help-center/api-npi-registry"><img src="assets/checks/npi-medicare.svg" alt="NPI and Medicare: Provider registry, enrollment, opt-out" width="24%"></a>
-  <a href="https://www.tincomply.com/help-center/api-fmcsa-carrier"><img src="assets/checks/carriers.svg" alt="FMCSA carriers: Operating authority, insurance, safety" width="24%"></a>
-  <a href="https://www.tincomply.com/help-center/api-legal-entity-identifier"><img src="assets/checks/giin-lei.svg" alt="GIIN and LEI: FATCA and legal entity identifiers" width="24%"></a>
+  <a href="https://www.tincomply.com/help-center/api-company-details-lookup-by-name-address"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/checks/company-details-dark.svg"><img src="assets/checks/company-details.svg" alt="Company details: Match a business by name and address" width="24%"></picture></a>
+  <a href="https://www.tincomply.com/help-center/api-npi-registry"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/checks/npi-medicare-dark.svg"><img src="assets/checks/npi-medicare.svg" alt="NPI and Medicare: Provider registry, enrollment, opt-out" width="24%"></picture></a>
+  <a href="https://www.tincomply.com/help-center/api-fmcsa-carrier"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/checks/carriers-dark.svg"><img src="assets/checks/carriers.svg" alt="FMCSA carriers: Operating authority, insurance, safety" width="24%"></picture></a>
+  <a href="https://www.tincomply.com/help-center/api-legal-entity-identifier"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/checks/giin-lei-dark.svg"><img src="assets/checks/giin-lei.svg" alt="GIIN and LEI: FATCA and legal entity identifiers" width="24%"></picture></a>
 </p>
 
 <p align="center"><sub>Each card opens that check's page in the API reference.</sub></p>
@@ -74,7 +74,7 @@ Beyond the basics, the [recipes](examples/recipes/) show complete tasks:
 
 ## How it works
 
-<p align="center"><img src="assets/how-it-works.svg" alt="Your application calls a TIN Comply library, which calls the TIN Comply API, which checks IRS, sanctions, address and registry sources and returns one JSON response" width="100%"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg"><img src="assets/how-it-works.svg" alt="Your application calls a TIN Comply library, which calls the TIN Comply API, which checks IRS, sanctions, address and registry sources and returns one JSON response" width="100%"></picture></p>
 
 One call from your server goes to the TIN Comply API, which checks the sources you asked for and returns a single JSON response.
 

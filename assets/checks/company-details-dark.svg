@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 132" role="img" aria-label="Company details: Match a business by name and address">
+  <rect x="2" y="2" width="300" height="128" rx="12" fill="#131c2e" stroke="#334155" stroke-width="1.5"/>
+  <rect x="2" y="2" width="6" height="128" rx="3" fill="#2bb6c6"/>
+  <circle cx="32" cy="34" r="10" fill="#29D96B" fill-opacity="0.18"/><path d="M 27 34 l 3.6 3.6 l 6.6 -7" fill="none" stroke="#29d96b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="40.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Company details</text>
+  <text x="24" y="72" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94a3b8">Match a business by name and address</text>
+  <text x="24" y="106" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#2bb6c6">company_details()</text>
+  <text x="282" y="106" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#2bb6c6">Docs →</text>
+</svg>
